@@ -1,4 +1,5 @@
 from abc import ABC, abstractmethod
+from math import pi
 
 class Poligono(ABC):
     def __init__(self, qtd_lados = 0):
@@ -31,5 +32,5 @@ class Circulo(Poligono):
         return 2 * (3.14 * self.raio)
 
     def area(self):
-        return 3.14 * (5**2)
+        return pi * (5**2)
 
