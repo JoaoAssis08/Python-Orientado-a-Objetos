@@ -1,4 +1,6 @@
 from abc import ABC, abstractmethod
+from rich import print
+from rich.panel import Panel
 
 class Funcionario(ABC):
     def __init__(self, nome):
@@ -14,11 +16,11 @@ class Funcionario(ABC):
 
     def analisar_sal(self):
         vezes_salario = self.salario / self.sal_min
-        return (
-            f"O salário de {self.nome} é de R${self.salario:.2f} e corresponde a {vezes_salario:.1f} salarios minimos"
-        )
+        mensagem = f"O salário de [blue]{self.nome}[/] [magenta]({self.__class__.__name__})[/] é de [green]R${self.salario:.2f}[/] e corresponde a [yellow]{vezes_salario:.1f} salarios minimos[/]"
+        painel = Panel(mensagem, title="Análise de Salário", width=80)
+        return(painel)
 
-class Horista(Funcionario):
+class FuncionarioHorista(Funcionario):
     def __init__(self, nome, valor_hora, horas_trab):
         super().__init__(nome)
         self.valor_hora = valor_hora
@@ -30,7 +32,7 @@ class Horista(Funcionario):
         self.salario = self.sal_bruto - desconto_inss
 
 
-class Mensalista(Funcionario):
+class FuncionarioMensalista(Funcionario):
     def __init__(self, nome, sal_bruto):
         super().__init__(nome)
         self.sal_bruto = sal_bruto
